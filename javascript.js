@@ -17,29 +17,10 @@ function getComputerChoice() {
     }
 }
 
-// Part 2 - Get user choice
-//  GET user input 
-//  IF user inputs "p", 
-//      DISPLAY "paper"
-// THEN user inputs "s",
-//      DISPLAY "scissors"
-// ELSE user inputs "r",
-//      DISPLAY "rock"
-
-function getHumanChoice() {
-    let userInput = prompt("what's your choice? Enter 'r' for rock, 'p' for paper, 's' for scissors: ").toLowerCase();
-    if (userInput === "p") {
-        return "paper";
-    } else if (userInput === "s") {
-        return "scissors";
-    } else if (userInput === "r") {
-        return "rock";
-    }
-}
-
 // SET both human and computer scores to 0
 let humanScore = 0;
 let computerScore = 0;
+
 
 // READ computer and human choices
 // SHOW the results and COMPUTE who is the winner
@@ -56,27 +37,66 @@ let computerScore = 0;
 // INCREMENT human and computer scores
 function playRound(humanChoice, computerChoice) {
     if (humanChoice == computerChoice) {
-        console.log("It's a tie! Try it again!")
+        return "It's a tie! Try it again!";
     } else if ((humanChoice == "paper" && computerChoice === "rock") || (humanChoice == "rock" && computerChoice == "scissors") || (humanChoice == "scissors" && computerChoice == "paper")) {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
         humanScore++;
+        return `You win! ${humanChoice} beats ${computerChoice}`;
     } else {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
         computerScore++;
+        return `You lose! ${computerChoice} beats ${humanChoice}`;
     }
 }
-// const humanSelection = getHumanChoice();
-// const computerSelection = getComputerChoice();
 
-// playRound(humanSelection, computerSelection);
+// psr-ui part
+const resultsContainer = document.createElement("div");
+const scoreContainer = document.querySelector(".score-container");
+const results = document.querySelector("ul");
+const list = document.createElement("li");
+const listText = document.createElement("span");
+list.appendChild(listText);
+results.appendChild(list);
 
-// FUNCTION playGame
-// REPEAT the game 5 times and CALCULATE the scores
-function playGame() {
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        playRound(humanSelection, computerSelection);
-    } console.log(`Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+
+function updateScore() {
+    scoreContainer.textContent = `Running Score - You: ${humanScore}  |  Computer: ${computerScore}`;
+    if (humanScore === 5) {
+        listText.textContent = "🎉 You won the game!";
+        resetGame();
+    } else if (computerScore === 5) {
+        listText.textContent = "💻 Computer won the game!";
+        resetGame();
+    }
 }
-playGame();
+
+function resetGame() {
+    humanScore = 0;
+    computerScore = 0;
+    updateScore();
+}
+
+
+const paper = document.querySelector(".paper");
+const scissors = document.querySelector(".scissors");
+const rock = document.querySelector(".rock");
+
+paper.addEventListener("click", () => {
+    const computerSelection = getComputerChoice();
+    const result = playRound("paper", computerSelection);
+    listText.textContent = result;
+    updateScore();
+});
+
+scissors.addEventListener("click", () => {
+    const computerSelection = getComputerChoice();
+    const result = playRound("scissors", computerSelection);
+    listText.textContent = result;
+    updateScore();
+});
+
+rock.addEventListener("click", () => {
+    const computerSelection = getComputerChoice();
+    const result = playRound("rock", computerSelection);
+    listText.textContent = result;
+    updateScore();
+});
+
